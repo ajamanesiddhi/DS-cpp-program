@@ -1,0 +1,41 @@
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int a[100], n, i, pos;
+
+    cout << "Enter array size: ";
+    cin >> n;
+
+    cout << "Enter array elements:\n";
+    for(i = 0; i < n; i++)
+    {
+        cin >> a[i];
+    }
+
+    cout << "Enter position to delete: ";
+    cin >> pos;
+
+    if(pos < 1 || pos > n)
+    {
+        cout << "Invalid position";
+    }
+    else
+    {
+        for(i = pos - 1; i < n - 1; i++)
+        {
+            a[i] = a[i + 1];
+        }
+
+        n--;
+
+        cout << "Array after deletion:\n";
+        for(i = 0; i < n; i++)
+        {
+            cout << a[i] << " ";
+        }
+    }
+
+    return 0;
+}
